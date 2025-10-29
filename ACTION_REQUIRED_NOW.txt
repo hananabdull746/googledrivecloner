@@ -1,0 +1,123 @@
+⚠️  ACTION REQUIRED - Fix RetryError
+==========================================
+
+You're seeing: RetryError[HttpError]
+
+This means: Google Drive API is NOT ENABLED
+
+🎯 QUICK FIX (2 minutes):
+==========================================
+
+OPTION 1 - Double-click this file:
+   📁 ENABLE_DRIVE_API.bat
+
+OPTION 2 - Manual:
+   
+   1. Open: https://console.cloud.google.com/apis/library/drive.googleapis.com
+   
+   2. Click the blue "ENABLE" button
+   
+   3. Wait 30 seconds
+   
+   4. Done! ✅
+
+✅ AFTER ENABLING:
+==========================================
+
+1. Go to: http://localhost:8080
+2. Try to clone a file
+3. Should work now!
+
+🔍 HOW TO VERIFY IT'S ENABLED:
+==========================================
+
+Check here: https://console.cloud.google.com/apis/dashboard
+
+You should see "Google Drive API" in the enabled list.
+
+📋 COMPLETE SETUP CHECKLIST:
+==========================================
+
+Current Status:
+✅ Server running on port 8080
+✅ OAuth credentials configured
+✅ Code fixed and updated
+✅ Scope error resolved
+
+Still needed:
+❌ Enable Google Drive API  ← DO THIS NOW
+❌ Sign in to the app
+❌ Clone a file to test
+
+🚀 NEXT STEPS:
+==========================================
+
+1. Enable Google Drive API (see above)
+2. Make sure redirect URI in Google Console is:
+   http://localhost:8080/auth/callback
+3. Revoke old app access: https://myaccount.google.com/permissions
+4. Go to: http://localhost:8080
+5. Sign in with Google
+6. Paste a Drive URL and clone!
+
+💡 IMPORTANT:
+==========================================
+
+The Google Drive API MUST be enabled in the SAME Google Cloud project
+where your OAuth credentials are.
+
+Project: The one with Client ID: 1012880026767...
+
+🔗 QUICK LINKS:
+==========================================
+
+✓ Enable Drive API (DO THIS):
+  https://console.cloud.google.com/apis/library/drive.googleapis.com
+
+✓ Verify APIs Enabled:
+  https://console.cloud.google.com/apis/dashboard
+
+✓ OAuth Credentials:
+  https://console.cloud.google.com/apis/credentials
+
+✓ Revoke Old Access:
+  https://myaccount.google.com/permissions
+
+📊 UPDATED ERROR LOGGING:
+==========================================
+
+I've improved the error messages. Now when you see errors,
+check logs/app.log for detailed information including:
+
+- HTTP status codes (403, 404, etc.)
+- Specific error messages from Google
+- Suggestions on how to fix
+
+Example:
+  403 Forbidden = API not enabled
+  404 Not Found = File doesn't exist
+  401 Unauthorized = Not signed in
+
+🎊 YOU'RE ALMOST THERE!
+==========================================
+
+Just enable the Google Drive API and everything will work!
+
+The server is running, OAuth is configured, code is fixed.
+Only missing piece: Google Drive API enabled.
+
+═══════════════════════════════════════════
+
+👇 DO THIS NOW 👇
+
+Double-click: ENABLE_DRIVE_API.bat
+
+OR
+
+Open: https://console.cloud.google.com/apis/library/drive.googleapis.com
+Click: ENABLE
+
+═══════════════════════════════════════════
+
+That's it! 🚀
+

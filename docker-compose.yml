@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  drive-cloner:
+    build: .
+    container_name: drive-cloner
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - OAUTH_REDIRECT_URI=${OAUTH_REDIRECT_URI:-http://localhost:8000/auth/callback}
+      - SECRET_KEY=${SECRET_KEY}
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - MAX_CONCURRENT_TRANSFERS=${MAX_CONCURRENT_TRANSFERS:-5}
+      - CHUNK_SIZE_MB=${CHUNK_SIZE_MB:-256}
+    volumes:
+      # Mount logs and temp directories to persist data
+      - ./logs:/app/logs
+      - ./temp:/app/temp
+      - ./tokens:/app/tokens
+      # Mount app code for development (comment out for production)
+      - ./app:/app/app
+    restart: unless-stopped
+    networks:
+      - drive-cloner-network
+
+networks:
+  drive-cloner-network:
+    driver: bridge
+

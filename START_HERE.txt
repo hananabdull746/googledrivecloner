@@ -1,0 +1,68 @@
+🚀 GOOGLE DRIVE CLONER - QUICK START
+=====================================
+
+✅ INSTALLATION COMPLETE!
+
+📝 IMPORTANT: Port Changed to 8080
+-----------------------------------
+Since port 8000 was already in use, the app now runs on port 8080.
+
+⚠️ BEFORE YOU START - UPDATE GOOGLE CONSOLE:
+-----------------------------------
+1. Go to: https://console.cloud.google.com/apis/credentials
+2. Click on your OAuth 2.0 Client ID
+3. Under "Authorized redirect URIs", UPDATE the redirect URI to:
+   
+   http://localhost:8080/auth/callback
+   
+4. Click SAVE
+
+🎯 HOW TO RUN:
+-----------------------------------
+Option 1 (Easiest):
+   Double-click: start_server.bat
+
+Option 2 (Command Line):
+   1. Open PowerShell in this directory
+   2. Run: python run.py
+
+🌐 ACCESS THE APP:
+-----------------------------------
+   Open your browser and go to:
+   
+   👉 http://localhost:8080
+   
+   API Documentation:
+   http://localhost:8080/docs
+
+🔐 YOUR CREDENTIALS (already configured):
+-----------------------------------
+   ✅ Client ID: 1012880026767-r3rc3v7cjlu9qo9si7l3jcpi66kur3dr.apps.googleusercontent.com
+   ✅ Client Secret: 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
+   ✅ Redirect URI: http://localhost:8080/auth/callback
+   ⚠️  Port: 8080 (changed from 8000)
+
+📋 WHAT TO DO:
+-----------------------------------
+1. Update Google Console redirect URI (see above) ⚠️ IMPORTANT
+2. Double-click start_server.bat
+3. Open http://localhost:8080
+4. Click "Sign in with Google"
+5. Start cloning!
+
+❓ TROUBLESHOOTING:
+-----------------------------------
+- If you see "redirect_uri_mismatch" error:
+  → Make sure you updated the redirect URI in Google Console
+
+- If port 8080 is also busy, edit .env and change APP_PORT to another number
+
+- Check logs in: logs/app.log
+
+📚 MORE INFO:
+-----------------------------------
+   See README.md for complete documentation
+   See QUICKSTART.md for detailed setup guide
+
+Happy Cloning! 🗂️
+

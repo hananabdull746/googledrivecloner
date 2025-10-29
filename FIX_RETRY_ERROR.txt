@@ -1,0 +1,152 @@
+🔧 HOW TO FIX: "RetryError[HttpError]" ERROR
+==========================================
+
+This error means the Google Drive API calls are failing. The most common cause is:
+❌ Google Drive API is NOT ENABLED in your Google Cloud Console
+
+✅ SOLUTION - Enable Google Drive API:
+-----------------------------------
+
+STEP 1: Go to Google Cloud Console API Library
+   
+   Direct link: https://console.cloud.google.com/apis/library/drive.googleapis.com
+   
+   OR manually:
+   1. Go to: https://console.cloud.google.com/
+   2. Select your project (the one with Client ID: 1012880026767...)
+   3. Click "APIs & Services" → "Library"
+   4. Search for "Google Drive API"
+   5. Click on "Google Drive API"
+
+STEP 2: Enable the API
+   
+   1. Click the big blue "ENABLE" button
+   2. Wait 10-30 seconds for it to activate
+   3. You should see "API enabled" with a green checkmark
+
+STEP 3: Test Again
+   
+   1. Go back to: http://localhost:8080
+   2. Try cloning a file again
+   3. Should work now! ✅
+
+📋 VERIFY API IS ENABLED:
+-----------------------------------
+
+Check here: https://console.cloud.google.com/apis/dashboard
+
+You should see "Google Drive API" in the list of enabled APIs.
+
+If you don't see it, follow STEP 1 & 2 above.
+
+🔍 OTHER POSSIBLE CAUSES:
+-----------------------------------
+
+If enabling the API doesn't fix it, check these:
+
+1. ❌ Quota Exceeded
+   - Go to: https://console.cloud.google.com/apis/api/drive.googleapis.com/quotas
+   - Check if you've hit your quota limit
+   - Default limits are very high, so this is unlikely
+
+2. ❌ Wrong Project
+   - Make sure you're enabling the API in the SAME project where your OAuth credentials are
+   - Check the project name at the top of Google Cloud Console
+
+3. ❌ API Access Denied
+   - Make sure your OAuth scopes include: https://www.googleapis.com/auth/drive
+   - This should already be configured correctly
+
+4. ❌ Service Not Available
+   - Rarely, Google APIs might be down
+   - Check: https://status.cloud.google.com/
+
+📊 QUICK CHECK:
+-----------------------------------
+
+Run this in your browser console while on http://localhost:8080:
+
+   fetch('/api/progress/test123')
+     .then(r => r.json())
+     .then(console.log)
+     .catch(console.error)
+
+If you see an error about "not authenticated", that's expected.
+If you see "RetryError", the Drive API is likely not enabled.
+
+🎯 MOST COMMON FIX:
+-----------------------------------
+
+99% of the time, this error is fixed by:
+
+✅ Enabling Google Drive API in Google Cloud Console
+   Link: https://console.cloud.google.com/apis/library/drive.googleapis.com
+   Click: ENABLE
+
+⏱️ TIMELINE:
+-----------------------------------
+
+After enabling the API:
+- Usually works immediately
+- Can take up to 1 minute to propagate
+- If still not working after 5 minutes, try these steps:
+  1. Clear tokens: delete tokens/ folder contents
+  2. Revoke app access: https://myaccount.google.com/permissions
+  3. Sign in again
+
+🆘 DETAILED ERROR INFO:
+-----------------------------------
+
+The RetryError means the app tried to call Google Drive API and failed.
+The retry mechanism tried multiple times with exponential backoff, but all attempts failed.
+
+This is almost always because:
+- API is not enabled (most common)
+- Wrong credentials
+- Network/firewall blocking Google APIs
+
+📝 FULL CHECKLIST:
+-----------------------------------
+
+□ Google Drive API enabled in Console
+□ OAuth credentials created for same project
+□ Redirect URI matches: http://localhost:8080/auth/callback
+□ OAuth scopes include: drive, userinfo.email, openid
+□ You've signed in successfully to the app
+□ No firewall blocking googleapis.com
+
+✨ AFTER ENABLING API:
+-----------------------------------
+
+1. The error should disappear immediately
+2. You can clone files successfully
+3. Check logs/app.log - errors should stop
+4. Progress tracking will work properly
+
+🔗 QUICK LINKS:
+-----------------------------------
+
+Enable Drive API:
+https://console.cloud.google.com/apis/library/drive.googleapis.com
+
+Check Enabled APIs:
+https://console.cloud.google.com/apis/dashboard
+
+Your OAuth Credentials:
+https://console.cloud.google.com/apis/credentials
+
+Revoke App Access:
+https://myaccount.google.com/permissions
+
+💡 TIP:
+-----------------------------------
+
+Enable these additional APIs for better functionality (optional):
+- Google Drive Activity API (for detailed activity logs)
+- People API (for better user info)
+
+But the main one you MUST enable is:
+✅ Google Drive API
+
+THAT'S IT! Just enable the Drive API and you're good to go! 🚀
+

@@ -1,0 +1,88 @@
+🔧 HOW TO FIX: "Scope has changed" ERROR
+==========================================
+
+This error occurs when Google sees different scopes than what was previously authorized.
+
+✅ SOLUTION - 3 QUICK STEPS:
+-----------------------------------
+
+STEP 1: Revoke App Access from Your Google Account
+   1. Go to: https://myaccount.google.com/permissions
+   2. Find "Drive Cloner" or the app with Client ID starting with "1012880026767"
+   3. Click on it
+   4. Click "Remove Access" or "Revoke"
+   5. Confirm the removal
+
+STEP 2: Clear Cached Tokens (Already Done!)
+   ✅ I've cleared the tokens/ directory for you
+
+STEP 3: Sign In Again
+   1. Go to: http://localhost:8080
+   2. Click "Sign in with Google"
+   3. When Google asks for permissions, click "Allow"
+   4. You should be redirected back successfully!
+
+📝 ALTERNATIVE: Update OAuth Consent Screen
+-----------------------------------
+If the error persists, you may need to update your OAuth consent screen:
+
+   1. Go to: https://console.cloud.google.com/apis/credentials/consent
+   2. Click "EDIT APP"
+   3. In "Scopes" section, make sure ONLY these scopes are selected:
+      
+      ✅ .../auth/drive (See, edit, create, and delete all of your Google Drive files)
+      ✅ .../auth/userinfo.email (See your primary Google Account email address)
+      ✅ openid (Associate you with your personal info on Google)
+      
+   4. Remove any other scopes like:
+      ❌ drive.file
+      ❌ drive.metadata
+      ❌ userinfo.profile
+      
+   5. Click "SAVE AND CONTINUE"
+   6. Complete the remaining steps
+   7. Click "BACK TO DASHBOARD"
+
+🔍 WHY THIS HAPPENS:
+-----------------------------------
+Google's OAuth system is detecting that the scopes being requested are different
+from what was previously authorized. This can happen when:
+
+- Scopes are added/removed in the code
+- OAuth consent screen has different scopes
+- Cached authorization data exists
+- Google automatically adds related scopes
+
+🎯 QUICK FIX (Most Common):
+-----------------------------------
+Just revoke access from your Google account and sign in again.
+The tokens have been cleared, so a fresh OAuth flow will fix it.
+
+⚠️ IMPORTANT:
+-----------------------------------
+After revoking access, wait 1-2 minutes before signing in again
+to let Google's servers update.
+
+📊 TO TEST:
+-----------------------------------
+1. Revoke access: https://myaccount.google.com/permissions
+2. Wait 1 minute
+3. Go to: http://localhost:8080
+4. Click "Sign in with Google"
+5. Authorize the app
+6. Should work now! ✅
+
+🆘 STILL NOT WORKING?
+-----------------------------------
+Check logs/app.log for detailed error messages.
+
+The error usually contains information about what Google is seeing vs. what
+your app is requesting.
+
+If needed, update the OAuth Consent Screen scopes as described above.
+
+✨ YOU'RE ALMOST THERE!
+-----------------------------------
+This is a simple authorization issue. Just revoke and re-authorize,
+and you'll be cloning files in no time!
+
